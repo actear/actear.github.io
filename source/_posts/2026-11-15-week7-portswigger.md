@@ -2,7 +2,7 @@
 title: 第 7 周：换到 PortSwigger，把这批 PTA 做完了
 date: 2026-11-15 20:00:00
 categories:
-  - 踩坑记录
+  - 周报
 tags:
   - CTF
   - SQL 注入

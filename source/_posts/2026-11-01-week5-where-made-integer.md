@@ -2,7 +2,7 @@
 title: 第 5 周：补上 WHERE，整数型不看教程重做了一遍
 date: 2026-11-01 20:00:00
 categories:
-  - 踩坑记录
+  - 周报
 tags:
   - CTF
   - SQL 注入

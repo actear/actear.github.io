@@ -2,7 +2,7 @@
 title: 第 4 周：改了几天请求，周五拐进 SQL 注入
 date: 2026-10-25 20:00:00
 categories:
-  - 踩坑记录
+  - 周报
 tags:
   - CTF
   - Burp Suite
