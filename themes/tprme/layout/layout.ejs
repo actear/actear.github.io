@@ -38,12 +38,20 @@
         if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         document.documentElement.dataset.theme = theme;
         document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#101216' : '#f8f9fb';
+        var navigation = performance.getEntriesByType('navigation')[0];
+        if (!location.hash && (!navigation || navigation.type !== 'back_forward') && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+            var root = document.documentElement;
+            root.dataset.pageLoad = 'pending';
+            window.addEventListener('load', function () { root.dataset.pageLoad = 'done'; }, { once: true });
+            window.addEventListener('pagehide', function () { delete root.dataset.pageLoad; }, { once: true });
+        }
     })();
     </script>
     <link rel="stylesheet" href="<%- asset_url('/css/site.css') %>">
     <link rel="stylesheet" href="<%- asset_url('/css/nav-preview.css') %>">
 </head>
 <body data-view="<%= view %>">
+    <div class="page-load" aria-hidden="true"><i></i><i></i><i></i></div>
     <a class="skip-link" href="#main">跳到正文</a>
     <%- partial('_partial/header') %>
     <main id="main" tabindex="-1"><%- partial(view) %></main>

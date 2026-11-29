@@ -35,6 +35,22 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+.page-load { display: none; }
+@media screen and (prefers-reduced-motion: no-preference) {
+    html[data-page-load] .page-load {
+        display: flex; gap: 5px; position: fixed; z-index: 20;
+        left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+        padding: 10px 13px; border: 1px solid var(--line); border-radius: 20px;
+        background: var(--surface); color: var(--accent); pointer-events: none;
+    }
+    .page-load i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; animation: load-dot 840ms ease-in-out infinite; }
+    .page-load i:nth-child(2) { animation-delay: 110ms; }
+    .page-load i:nth-child(3) { animation-delay: 220ms; }
+    html[data-page-load="done"] .page-load { animation: load-dismiss 180ms ease-out 520ms forwards; }
+    @keyframes load-dot { 0%, 65%, 100% { opacity: .45; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
+    @keyframes load-dismiss { to { opacity: 0; visibility: hidden; } }
+    html[data-page-load="done"] .page-load i { animation-iteration-count: 1; }
+}
 button, input, summary { font: inherit; }
 button, a, input, summary { -webkit-tap-highlight-color: transparent; }
 button { color: inherit; cursor: pointer; }
