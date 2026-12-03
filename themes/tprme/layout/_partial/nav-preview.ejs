@@ -9,13 +9,13 @@
         <% navMonths.forEach(month => { %>
         <a class="nav-preview-row" href="<%- url_for('/archives/') %>#month-<%= month.replace('/', '-') %>"><span><%= month.replace('/', ' / ') %></span><small><%= navPosts.filter(post => date(post.date, 'YYYY/MM') === month).length %> 篇</small></a>
         <% }); %>
-        <a class="nav-preview-footer" href="<%- url_for('/archives/') %>">全部归档 <span aria-hidden="true">↗</span></a>
+        <a class="nav-preview-footer" href="<%- url_for('/archives/') %>">全部归档</a>
     </section>
     <section class="nav-preview-panel" data-nav-panel="分类" data-width="280" id="nav-preview-categories" aria-label="文章分类" hidden inert>
         <% navCategories.forEach(category => { %>
         <a class="nav-preview-row" href="<%- url_for(category.path) %>"><span><%= category.name %></span><small><%= category.length %> 篇</small></a>
         <% }); %>
-        <a class="nav-preview-footer" href="<%- url_for('/categories/') %>">全部分类 <span aria-hidden="true">↗</span></a>
+        <a class="nav-preview-footer" href="<%- url_for('/categories/') %>">全部分类</a>
     </section>
     <section class="nav-preview-panel" data-nav-panel="标签" data-width="360" id="nav-preview-tags" aria-label="常用标签" hidden inert>
         <div class="nav-preview-tags">
@@ -23,7 +23,7 @@
             <a href="<%- url_for(tag.path) %>"><%= tag.name %><small><%= tag.length %></small></a>
             <% }); %>
         </div>
-        <a class="nav-preview-footer" href="<%- url_for('/tags/') %>">全部标签 <span aria-hidden="true">↗</span></a>
+        <a class="nav-preview-footer" href="<%- url_for('/tags/') %>">全部标签</a>
     </section>
     </div>
 </nav>

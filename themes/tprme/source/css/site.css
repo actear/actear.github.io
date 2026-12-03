@@ -35,8 +35,6 @@
     --accent-soft: #49372e;
     --code: #262720;
 }
-:root[data-layout="archives"]:not([data-theme="dark"]) { --bg: #f5f8f6; --text: #182622; --surface: #fff; --muted: #52645b; --line: #c9d2cd; --soft: #edf1ef; --control-line: #778c80; --accent: #145b46; --accent-soft: #dcece2; }
-:root[data-layout="archives"][data-theme="dark"] { --accent: #a7d7bb; --accent-soft: #263e32; }
 * { box-sizing: border-box; }
 body { margin: 0; line-height: 1.65; -webkit-font-smoothing: antialiased; }
 .page-load { display: none; }
@@ -85,8 +83,6 @@ h1, h2, h3, h4, p, figure { margin: 0; }
 #desktop-menu > a::after { content: ""; position: absolute; left: 15px; right: 15px; bottom: 5px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 150ms ease-out; }
 #desktop-menu > a:hover::after, #desktop-menu > a:is([aria-expanded="true"], [aria-current="page"], :focus-visible)::after { transform: scaleX(1); }
 #desktop-menu > a[aria-current="page"] { color: var(--accent); }
-.nav-chevron { opacity: .5; transition: transform 200ms; }
-[aria-expanded="true"] > .nav-chevron { transform: rotate(180deg); }
 .header-tools { display: flex; align-items: center; gap: 8px; }
 .icon-button, .archive-shortcut { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--control-line); border-radius: 10px; background: var(--soft); }
 .icon-button:hover, .archive-shortcut:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
@@ -112,15 +108,14 @@ h1, h2, h3, h4, p, figure { margin: 0; }
 .essay-teaser { display: grid; grid-template-columns: minmax(0,1.13fr) minmax(0,1fr); align-items: center; gap: clamp(12px,1.7vw,24px); margin-top: 24px; }
 .essay-teaser img { display: block; width: 100%; }
 .essay-teaser h2 { font: 550 clamp(23px,2.3vw,34px)/1.45 var(--serif); letter-spacing: -.05em; margin: 9px 0; text-wrap: balance; }
-.essay-teaser span { font-size: 24px; color: var(--accent); }
 .ledger { margin-top: 32px; }
 .ledger-head { min-height: 60px; border-top: 2px solid var(--text); }
 .ledger-head :is(h1,h2) { font: 600 22px var(--serif); }
 .ledger-head .button { min-height: 44px; padding-block: 7px; }
 .journal-row { border-bottom: 1px solid var(--line); }
-.journal-row > a { display: grid; grid-template-columns: 60px minmax(0,1fr) 70px 18px; align-items: baseline; gap: 15px; min-height: 58px; padding: 14px 0; }
+.journal-row > a { display: grid; grid-template-columns: 60px minmax(0,1fr) auto; align-items: baseline; gap: 15px; min-height: 58px; padding: 14px 0; }
 .journal-row .row-title { font: 500 19px/1.5 var(--serif); overflow-wrap: anywhere; }
-.journal-row small, .row-arrow { color: var(--muted); font-size: 13px; }
+.journal-row small { color: var(--muted); font-size: 13px; }
 .journal-row a:hover .row-title, .essay-teaser:hover h2, .edition-lead h1 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .17em; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 46px; border: 1px solid transparent; border-radius: 9px; padding: 11px 18px; font-size: 14px; font-weight: 500; line-height: 1.5; transition: color 150ms, background-color 150ms, border-color 150ms, transform 150ms ease-out; }
 .button-primary { color: var(--surface); background: var(--text); }
@@ -139,9 +134,8 @@ h1, h2, h3, h4, p, figure { margin: 0; }
 .post-meta time { font-variant-numeric: tabular-nums; }
 .meta-separator { opacity: .45; }
 .post-card :is(h2, h3) { font-size: 22px; line-height: 1.5; letter-spacing: -.025em; font-weight: 600; margin: 13px 0 10px; }
-.post-card :is(h2, h3) a { display: flex; justify-content: space-between; gap: 24px; }
-.post-arrow { font-size: 22px; font-weight: 400; color: var(--accent); flex-shrink: 0; transition: transform 200ms; }
-.post-card :is(h2, h3) a:hover .post-arrow { transform: translate(3px, -3px); }
+.post-card :is(h2, h3) a { display: block; }
+.post-card :is(h2, h3) a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .17em; }
 .post-excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; max-width: 68ch; font-size: 15px; color: var(--muted); line-height: 1.8; }
 .post-tags { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12px; color: var(--muted); margin-top: 16px; }
 .pagination { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 38px; font-size: 12px; }
@@ -319,9 +313,8 @@ h1, h2, h3, h4, p, figure { margin: 0; }
     #mobile-menu[open] summary span:first-child { transform: translateY(3.25px) rotate(45deg); }
     #mobile-menu[open] summary span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
     #mobile-menu nav { position: absolute; left: 0; right: 0; top: calc(100% + 8px); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 16px; box-shadow: 0 12px 35px #00000010; }
-    #mobile-menu nav a { display: flex; justify-content: space-between; padding: 13px 10px; font-size: 14px; border-radius: 7px; }
+    #mobile-menu nav a { display: block; padding: 13px 10px; font-size: 14px; border-radius: 7px; }
     #mobile-menu nav a:hover { background: var(--soft); }
-    #mobile-menu nav a span { color: var(--muted); }
     .site-footer { margin-top: 70px; }
     .collection-page { padding-top: 55px; }
 }
@@ -338,17 +331,14 @@ h1, h2, h3, h4, p, figure { margin: 0; }
     .edition-side { border: 0; padding: 0; margin-top: 20px; }
     .essay-teaser { display: flex; gap: 16px; margin-top: 12px; }
     .essay-teaser img { width: 74px; }
-    .essay-teaser > div { flex: 1; display: grid; grid-template-columns: 1fr auto; align-items: center; }
-    .essay-teaser h2 { font-size: 22px; grid-column: 1; margin: 3px 0; }
-    .essay-teaser span { grid-column: 2; grid-row: 1 / 3; }
-    .journal-row > a { grid-template-columns: 43px minmax(0,1fr) 12px; gap: 9px; }
+    .essay-teaser > div { flex: 1; }
+    .essay-teaser h2 { font-size: 22px; margin: 3px 0; }
+    .journal-row > a { grid-template-columns: 43px minmax(0,1fr); gap: 9px; }
     .journal-row .row-title { font-size: 16px; }
     .journal-row small { display: none; }
     .ledger { margin-top: 22px; }
     .post-card { padding: 26px 0; }
     .post-card :is(h2, h3) { font-size: 19px; }
-    .post-card :is(h2, h3) a { gap: 12px; }
-    .post-arrow { font-size: 18px; }
     .post-meta { font-size: 12px; gap: 9px; }
     .post-excerpt { font-size: 14px; -webkit-line-clamp: 3; }
     .site-footer { align-items: flex-start; padding-block: 28px; }

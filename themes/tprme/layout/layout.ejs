@@ -13,12 +13,12 @@
     const shareImage = page.cover || asset_url('/images/share-actear.webp');
 %>
 <!doctype html>
-<html lang="<%= config.language %>" data-layout="<%= view %>">
+<html lang="<%= config.language %>">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="<%= view === 'archives' ? '#f5f8f6' : '#f7f4ec' %>">
+    <meta name="theme-color" content="#f7f4ec">
     <meta name="author" content="<%= config.author %>">
     <meta name="description" content="<%= description %>">
     <% if (page.nofollow) { %><meta name="robots" content="noindex, follow"><% } %>
@@ -57,12 +57,14 @@
     <%- partial('_partial/footer') %>
     <%- partial('_partial/nav-preview') %>
     <dialog id="photo-viewer" aria-label="图片预览">
-        <div class="photo-toolbar"><a id="photo-original" target="_blank" rel="noopener">查看原图 ↗</a><button type="button" id="photo-close" aria-label="关闭图片预览">关闭 ×</button></div>
+        <div class="photo-toolbar"><a id="photo-original" target="_blank" rel="noopener">查看原图</a><button type="button" id="photo-close" aria-label="关闭图片预览">关闭 ×</button></div>
         <img id="photo-full" alt="">
     </dialog>
     <script src="<%- asset_url('/js/site.js') %>" defer></script>
-    <script src="<%- asset_url('/js/vendor/gsap.min.js') %>" defer></script>
     <script src="<%- asset_url('/js/nav-preview.js') %>" defer></script>
-    <% if (view === 'index' && (!page.current || page.current === 1)) { %><script src="<%- asset_url('/js/hero-motion.js') %>" defer></script><% } %>
+    <% if (view === 'index' && (!page.current || page.current === 1)) { %>
+    <script src="<%- asset_url('/js/vendor/gsap.min.js') %>" defer></script>
+    <script src="<%- asset_url('/js/hero-motion.js') %>" defer></script>
+    <% } %>
 </body>
 </html>

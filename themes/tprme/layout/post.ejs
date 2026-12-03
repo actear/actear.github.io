@@ -10,12 +10,12 @@
     <article class="article">
         <header class="article-heading<%= photo ? ' photo-heading' : '' %>">
             <div class="article-topline">
-                <a class="button button-secondary back-link" href="<%- url_for('/') %>"><span aria-hidden="true">←</span> 返回首页</a>
+                <a class="button button-secondary back-link" href="<%- url_for('/') %>">返回首页</a>
                 <% if (isArticle) { %><div class="post-meta"><time datetime="<%= date(page.date, 'YYYY-MM-DD') %>"><%= date(page.date, 'YYYY.MM.DD') %></time><span class="meta-separator">/</span><% page.categories.forEach(c => { %><a href="<%- url_for(c.path) %>"><%= c.name %></a><% }); %></div><% } %>
             </div>
             <% if (photo) { %>
             <div class="photo-spread">
-                <div><h1><%= page.title %></h1><% if (page.cover_quote) { %><p><%= page.cover_quote %></p><% } %><a class="read-essay" href="#article-body">读正文 <span aria-hidden="true">↓</span></a></div>
+                <div><h1><%= page.title %></h1><% if (page.cover_quote) { %><p><%= page.cover_quote %></p><% } %><a class="read-essay" href="#article-body">读正文</a></div>
                 <button class="cover-print" type="button" data-photo="<%- url_for(page.cover) %>" aria-label="放大封面照片">
                     <img src="<%- url_for(page.cover) %>" alt="<%= page.cover_alt %>" <% if (page.cover_width && page.cover_height) { %>width="<%= page.cover_width %>" height="<%= page.cover_height %>"<% } %> fetchpriority="high">
                 </button>
@@ -29,8 +29,8 @@
             <div class="prose" id="article-body"><%- photo ? photo_essay_body(page) : page.content %></div>
             <% if (isArticle) { %>
             <div class="post-tags"><% page.tags.forEach(tag => { %><a href="<%- url_for(tag.path) %>"># <%= tag.name %></a><% }); %></div>
-            <footer class="article-bottom"><span>写于 <%= date(page.date, 'YYYY 年 M 月 D 日') %></span><a href="#main">回到顶部 ↑</a></footer>
-            <nav class="post-neighbors" aria-label="相邻文章"><% if (page.prev) { %><a href="<%- url_for(page.prev.path) %>"><small>← 较新的文章</small><span><%= page.prev.title %></span></a><% } %><% if (page.next) { %><a href="<%- url_for(page.next.path) %>"><small>较早的文章 →</small><span><%= page.next.title %></span></a><% } %></nav>
+            <footer class="article-bottom"><span>写于 <%= date(page.date, 'YYYY 年 M 月 D 日') %></span><a href="#main">回到顶部</a></footer>
+            <nav class="post-neighbors" aria-label="相邻文章"><% if (page.prev) { %><a href="<%- url_for(page.prev.path) %>"><small>较新的文章</small><span><%= page.prev.title %></span></a><% } %><% if (page.next) { %><a href="<%- url_for(page.next.path) %>"><small>较早的文章</small><span><%= page.next.title %></span></a><% } %></nav>
             <% } %>
         </div>
     </article>

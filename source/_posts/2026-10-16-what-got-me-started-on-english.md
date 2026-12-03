@@ -2,7 +2,7 @@
 title: "What Got Me Started on English: VSCode"
 date: 2026-10-16 20:00:00
 categories:
-  - 踩坑记录
+  - 周报
 tags:
   - Python
   - 英语

@@ -13,13 +13,13 @@ Hexo 的独立 EJS 主题。用原生 CSS 和 JavaScript 实现，不依赖 Vue�
 
 ## 导航交互
 
-悬停立即切换。同一个面板在 240ms 内移动并改变可见轮廓，内容同时交接。离开后保留 160ms，方便跨过面板间隙。
+悬停时同一个面板在 320ms 内滑向新菜单，并按内容调整大小；两组链接随方向交叉淡入淡出。快速折返从当前画面继续。离开后保留 160ms，方便跨过面板间隙。
 
 主链接仍可直接点击。键盘左右切换主链接，上下或 Tab 进入面板，Escape 关闭并还原焦点。手机用原生 `details` 菜单。系统开启减弱动态效果时关闭过渡。
 
 动画参考了 x.ai 导航的交互思路；实现独立编写，没有复制其代码或素材，也不需要付费组件。
 
-GSAP 3.15.1 Core 取自 [官方 npm 发布包](https://www.npmjs.com/package/gsap/v/3.15.1)，放在站点的 `source/js/vendor/gsap.min.js`，保留了 [GreenSock 许可](https://gsap.com/standard-license) 声明。没有加载 GSAP 插件。库加载失败时，菜单即时切换，首页内容保持可见。
+菜单使用浏览器的 Web Animations API，不依赖 GSAP；不支持动画时仍能即时切换。只有首页入场使用 GSAP 3.15.1 Core，取自 [官方 npm 发布包](https://www.npmjs.com/package/gsap/v/3.15.1)，放在 `source/js/vendor/gsap.min.js`，保留 [GreenSock 许可](https://gsap.com/standard-license)。库加载失败时首页内容仍可见。
 
 ## 发布检查
 

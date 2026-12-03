@@ -6,7 +6,6 @@
     if (!header || !nav || !viewport) return;
 
     var frame = viewport.querySelector('.nav-preview-frame');
-    var gsap = window.gsap;
     var desktop = window.matchMedia('(min-width: 900px)');
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     var triggers = Array.from(nav.querySelectorAll('[data-nav-preview]'));
@@ -14,28 +13,43 @@
     var panels = Array.from(frame.querySelectorAll('[data-nav-panel]'));
     var active = null;
     var current = null;
-    var timeline;
     var closeTimer;
     var restoringFocus = false;
 
     panels.forEach(function (panel) { panel.style.setProperty('--panel-width', panel.dataset.width + 'px'); });
 
     function cancelClose() { clearTimeout(closeTimer); }
-    function stopMotion() {
-        if (timeline) timeline.kill();
-        timeline = null;
+    function stop(element) {
+        if (element.getAnimations) element.getAnimations().forEach(function (animation) { animation.cancel(); });
     }
-    function canAnimate() { return gsap && !reduced.matches; }
-    function clearMotion(element) {
-        if (gsap && (element.style.transform || element.style.opacity)) {
-            gsap.set(element, { clearProps: 'transform,opacity' });
+    function animate(element, from, to, duration, done) {
+        stop(element);
+        if (reduced.matches || !element.animate) {
+            if (done) done();
+            return;
         }
+        var animation = element.animate([from, to], {
+            duration: duration, easing: 'cubic-bezier(.28,.05,.24,1)', fill: 'both'
+        });
+        animation.onfinish = function () {
+            animation.cancel();
+            if (done) done();
+        };
     }
-    function hide(panel) { panel.hidden = true; clearMotion(panel); }
+    function layer(element) {
+        var style = getComputedStyle(element);
+        return { opacity: style.opacity, transform: style.transform };
+    }
+    var rest = { opacity: 1, transform: 'none' };
+    function box(x, width, height) {
+        return { transform: 'translateX(' + x + 'px)', width: width + 'px', height: height + 'px' };
+    }
     function resetFrame() {
+        stop(viewport); stop(frame);
         viewport.hidden = true;
-        clearMotion(frame);
-        panels.forEach(hide);
+        viewport.inert = true;
+        current = null;
+        panels.forEach(function (panel) { stop(panel); panel.hidden = true; panel.inert = true; });
     }
     function measure(trigger, panel) {
         var rect = trigger.getBoundingClientRect();
@@ -43,38 +57,25 @@
         var room = Math.max(1, window.innerHeight - top - 12);
         var width = Number(panel.dataset.width);
         viewport.style.top = top + 'px';
-        viewport.style.height = room + 'px';
-        viewport.hidden = false;
+        viewport.style.setProperty('--preview-room', Math.max(1, room - 2) + 'px');
         var height = Math.min(room, panel.offsetHeight + 2);
-        return {
-            x: Math.max(16, Math.min(rect.left + rect.width / 2 - width / 2, window.innerWidth - width - 16)),
-            right: (viewport.offsetWidth - width) + 'px',
-            bottom: (room - height) + 'px'
-        };
-    }
-    function settle(geometry) {
-        if (gsap) gsap.set(viewport, { x: geometry.x });
-        else viewport.style.transform = 'translateX(' + geometry.x + 'px)';
-        frame.style.setProperty('--preview-right', geometry.right);
-        frame.style.setProperty('--preview-bottom', geometry.bottom);
-        clearMotion(frame);
-        clearMotion(current);
-        panels.filter(function (panel) { return panel !== current; }).forEach(hide);
+        var x = Math.max(16, Math.min(rect.left + rect.width / 2 - width / 2, window.innerWidth - width - 16));
+        return box(x, width, height);
     }
     function refresh() {
-        stopMotion();
-        if (current) settle(measure(active, current));
-        else resetFrame();
+        if (!active) { resetFrame(); return; }
+        stop(viewport); stop(frame);
+        panels.forEach(function (panel) { stop(panel); panel.hidden = panel !== current; });
+        Object.assign(viewport.style, measure(active, current));
     }
     function close(restore, immediate) {
         cancelClose();
         if (!active) {
-            if (immediate) refresh();
+            if (immediate) resetFrame();
             return;
         }
         var previous = active;
-        stopMotion();
-        active = current = null;
+        active = null;
         previous.setAttribute('aria-expanded', 'false');
         viewport.classList.remove('is-open');
         viewport.inert = true;
@@ -84,10 +85,10 @@
             previous.focus();
             restoringFocus = false;
         }
-        if (canAnimate() && !immediate) {
-            timeline = gsap.timeline({ onComplete: resetFrame });
-            timeline.to(frame, { y: -4, opacity: 0, duration: .12, ease: 'power1.in' });
-        } else resetFrame();
+        if (immediate) resetFrame();
+        else animate(frame, layer(frame), { transform: 'translateY(-4px)', opacity: 0 }, 120, function () {
+            if (!active) resetFrame();
+        });
     }
     function scheduleClose() {
         cancelClose();
@@ -103,46 +104,44 @@
         var next = panels.find(function (panel) { return panel.dataset.navPanel === trigger.dataset.navPreview; });
         if (!next) return;
         var outgoing = current;
-        var returning = !!outgoing && !next.hidden;
-        var direction = triggers.indexOf(trigger) > triggers.indexOf(active) ? 1 : -1;
+        // On a quick reversal, start again from what's actually on screen.
+        var bounds = !viewport.hidden && viewport.getBoundingClientRect();
+        var oldLayer = outgoing && layer(outgoing);
+        var nextLayer = !next.hidden && layer(next);
+        var frameLayer = bounds && layer(frame);
+        var direction = panels.indexOf(next) > panels.indexOf(outgoing) ? 1 : -1;
+        var transferFocus = outgoing && outgoing !== next && outgoing.contains(document.activeElement);
         if (active) active.setAttribute('aria-expanded', 'false');
-        stopMotion();
 
         active = trigger;
         current = next;
+        if (transferFocus) trigger.focus({ preventScroll: true });
+        stop(viewport); stop(frame);
         panels.forEach(function (panel) {
+            stop(panel);
             panel.classList.toggle('is-current', panel === next);
             panel.inert = panel !== next;
-            if (panel !== next && panel !== outgoing) hide(panel);
+            panel.hidden = panel !== next && panel !== outgoing;
         });
-        next.hidden = false;
+        viewport.hidden = false;
         var geometry = measure(trigger, next);
+        Object.assign(viewport.style, geometry);
         trigger.setAttribute('aria-expanded', 'true');
         viewport.inert = false;
         viewport.classList.add('is-open');
 
-        if (!canAnimate()) {
-            settle(geometry);
+        if (!bounds) {
+            animate(frame, { transform: 'translateY(-5px)', opacity: .35 }, rest, 180);
             return;
         }
-        timeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
-        if (!outgoing) {
-            settle(geometry);
-            timeline.fromTo(frame, { y: -6, opacity: .45 }, { y: 0, opacity: 1, duration: .20, clearProps: 'transform,opacity' });
-            return;
+        animate(viewport, box(bounds.left, bounds.width, bounds.height), geometry, 320);
+        if (frameLayer.opacity !== '1' || frameLayer.transform !== 'none') animate(frame, frameLayer, rest, 160);
+        if (outgoing && outgoing !== next) {
+            animate(outgoing, oldLayer, { transform: 'translateX(' + (-direction * 20) + 'px)', opacity: 0 }, 135, function () {
+                if (outgoing !== current) outgoing.hidden = true;
+            });
         }
-
-        // Keep the stage size fixed. Only its visible silhouette and position move.
-        timeline.to(viewport, { x: geometry.x, duration: .24 }, 0)
-            .to(frame, { '--preview-right': geometry.right, '--preview-bottom': geometry.bottom, duration: .24 }, 0)
-            .to(outgoing, { x: -direction * 12, opacity: 0, duration: .12, ease: 'power1.out', onComplete: function () { hide(outgoing); } }, 0);
-        // A switch can interrupt the shared frame's first entrance.
-        if (frame.style.opacity || frame.style.transform) {
-            timeline.to(frame, { y: 0, opacity: 1, duration: .16, clearProps: 'transform,opacity' }, 0);
-        }
-        var end = { x: 0, opacity: 1, duration: .20, clearProps: 'transform,opacity' };
-        if (returning) timeline.to(next, end, 0);
-        else timeline.fromTo(next, { x: direction * 14, opacity: .25 }, end, 0);
+        animate(next, nextLayer || { transform: 'translateX(' + (direction * 24) + 'px)', opacity: 0 }, rest, 260);
     }
 
     triggers.forEach(function (trigger) {
@@ -151,7 +150,7 @@
         trigger.setAttribute('aria-controls', panel.id);
         trigger.setAttribute('aria-expanded', 'false');
         trigger.addEventListener('pointerenter', function (event) {
-            if (event.pointerType !== 'touch' && !viewport.contains(document.activeElement)) open(trigger);
+            if (event.pointerType !== 'touch') open(trigger);
         });
         trigger.addEventListener('focus', function () { if (!restoringFocus) open(trigger); });
         trigger.addEventListener('keydown', function (event) {
@@ -177,7 +176,11 @@
     viewport.addEventListener('pointerenter', cancelClose);
     viewport.addEventListener('pointerleave', scheduleClose);
     nav.querySelectorAll('a:not([data-nav-preview])').forEach(function (item) {
-        item.addEventListener('pointerenter', function () { if (!viewport.contains(document.activeElement)) close(false); });
+        item.addEventListener('pointerenter', function (event) {
+            if (event.pointerType === 'touch') return;
+            if (viewport.contains(document.activeElement)) item.focus({ preventScroll: true });
+            close(false);
+        });
         item.addEventListener('focus', function () { close(false); });
     });
     viewport.addEventListener('keydown', function (event) {
@@ -205,4 +208,6 @@
     window.addEventListener('resize', function () { if (desktop.matches) refresh(); else close(false, true); });
     window.addEventListener('blur', function () { close(false); });
     reduced.addEventListener('change', refresh);
+    var hovered = triggers.find(function (trigger) { return trigger.matches(':hover'); });
+    if (hovered && window.matchMedia('(hover: hover)').matches) open(hovered);
 })();

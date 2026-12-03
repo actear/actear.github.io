@@ -22,14 +22,14 @@
             <div class="edition-rule"><span><%= match ? '本期周报' : '最近文章' %></span><time datetime="<%= date(lead.date,'YYYY-MM-DD') %>"><%= date(lead.date,'YYYY.MM.DD') %></time></div>
             <h1 id="lead-title"><a href="<%- url_for(lead.path) %>"><% if (match) { %><small><%= match[1] %><span class="visually-hidden">：</span></small><% } %><span data-enter-title><% if (comma !== -1) { %><%= headline.slice(0, comma + 1) %><br><%= headline.slice(comma + 1) %><% } else { %><%= headline %><% } %></span></a></h1>
             <p class="edition-deck"><%= truncate(journal_text(lead.excerpt || lead.content), { length: 130, omission:'…' }) %></p>
-            <a class="button button-primary edition-read" href="<%- url_for(lead.path) %>"><%= match ? '读这篇周报' : '读这篇文章' %> <span aria-hidden="true">→</span></a>
+            <a class="button button-primary edition-read" href="<%- url_for(lead.path) %>"><%= match ? '读这篇周报' : '读这篇文章' %></a>
         </section>
         <% if (feature) { %>
         <aside class="edition-side" aria-label="随笔选读">
             <div class="edition-rule"><span>翻到一篇随笔</span></div>
             <a class="essay-teaser" href="<%- url_for(feature.path) %>">
                 <img src="<%- url_for(feature.cover) %>" alt="<%= feature.cover_alt %>" <% if (feature.cover_width && feature.cover_height) { %>width="<%= feature.cover_width %>" height="<%= feature.cover_height %>"<% } %>>
-                <div><time datetime="<%= date(feature.date,'YYYY-MM-DD') %>"><%= date(feature.date,'MM.DD') %></time><h2><%= feature.title %></h2><span aria-hidden="true">↗</span></div>
+                <div><time datetime="<%= date(feature.date,'YYYY-MM-DD') %>"><%= date(feature.date,'MM.DD') %></time><h2><%= feature.title %></h2></div>
             </a>
         </aside>
         <% } %>
@@ -38,7 +38,7 @@
     <section class="ledger" id="latest" aria-labelledby="latest-title">
         <div class="ledger-head">
             <% if (lead) { %><h2 id="latest-title"><%= rest.length ? '前几篇' : '文章目录' %></h2><% } else { %><h1 id="latest-title"><%= firstPage ? '文章' : '继续翻阅' %></h1><% } %>
-            <a class="button button-secondary" href="<%- url_for('/archives/') %>">全部 <%= site.posts.length %> 篇 <span aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="<%- url_for('/archives/') %>">全部 <%= site.posts.length %> 篇</a>
         </div>
         <% rest.forEach(post => { %><%- partial('_partial/journal-row',{post, searchable:false}) %><% }); %>
         <%- partial('_partial/pagination') %>
