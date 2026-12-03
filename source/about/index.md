@@ -1,10 +1,22 @@
 ---
 title: 关于
 date: 2026-09-15 15:00:00
-description: 我叫 actear。act 是一幕戏，tear 是一滴眼泪。
+description: 我读大一，在学校的 CTF 战队学 Web。也想学摄影，给自己拍几张帅照。
 type: page
 comments: false
 ---
+
+我读大一，在学校的 CTF 战队学 Web。我挺喜欢写完就能试的小程序。上回用 Python 写了个商品搜索，搜「猫」，分类选「文具」，出来一行：文具，猫咪贴纸。
+
+我原来不太想学英语。写代码的时候，我才敲几个字母，VS Code 就把我要写的词补全了。我也想对这些词这么熟，就试着[用英语写了篇周报](/posts/2026/10/what-got-me-started-on-english/)。
+
+那篇里有个 `password`，我一直拼成 `passward`。每个地方都错得一样，程序照样能跑。还是后来重读才发现的。
+
+我还想学摄影，给自己拍几张帅照。中秋那天和朋友从食堂往回走，他抬头说月亮出来了，我就拍了一张。照片放在[《八月十五，宿舍有灯》](/posts/2026/09/mid-autumn-dorm/)里。
+
+---
+
+<div data-nosnippet>
 
 我叫 actear。act 是一幕戏，tear 是一滴眼泪。
 
@@ -13,3 +25,5 @@ comments: false
 散场后，有人跟我说：“最后那滴泪，演得真好。”
 
 可剧本的最后一行只有两个字：“鞠躬”。
+
+</div>
