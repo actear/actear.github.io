@@ -5,7 +5,7 @@
 # Site
 title: actear
 subtitle: '落子无悔'
-description: 'actear 的个人博客：记录编程入门路上踩过的坑，主要是 C 语言和 Python 的学习笔记、报错排查与踩坑记录。'
+description: 'actear 的个人博客。写周报，记学 Web 和编程时踩过的坑，也写生活里的事。'
 keywords: C语言, Python, 编程入门, 学习笔记, 踩坑记录, 报错排查, actear
 author: actear
 language: zh-CN

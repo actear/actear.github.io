@@ -1,0 +1,8 @@
+<% const names = post.categories.map(category => category.name); %>
+<article class="journal-row<%= searchable ? ' archive-row' : '' %>"<% if (searchable) { %> data-categories="<%= JSON.stringify(names) %>" data-search="<%= [post.title, ...names, ...post.tags.map(tag => tag.name)].join(' ').toLowerCase() %>" data-prose="<%= journal_text(post.content) %>"<% } %>>
+    <a href="<%- url_for(post.path) %>">
+        <time datetime="<%= date(post.date,'YYYY-MM-DD') %>"><%= date(post.date,'MM.DD') %></time>
+        <span class="row-title"><%= post.title %></span><small><%= names.join(' / ') %></small><span class="row-arrow" aria-hidden="true">↗</span>
+    </a>
+    <% if (searchable) { %><p class="search-extract" hidden></p><% } %>
+</article>

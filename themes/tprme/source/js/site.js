@@ -8,7 +8,7 @@
         var label = theme === 'dark' ? '切换浅色模式' : '切换深色模式';
         themeButton.setAttribute('aria-label', label);
         themeButton.title = label;
-        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#101216' : '#f8f9fb';
+        document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
     }
     applyTheme(root.dataset.theme);
     themeButton.addEventListener('click', function () {
@@ -38,13 +38,35 @@
 
     var search = document.getElementById('archive-search');
     if (search) {
-        var rows = Array.from(document.querySelectorAll('.archive-row'));
+        var filters = Array.from(document.querySelectorAll('.archive-filters [data-category]'));
+        var rows = Array.from(document.querySelectorAll('.archive-row'), function (row) {
+            return { el: row, meta: row.dataset.search, text: row.dataset.prose.toLowerCase(),
+                categories: JSON.parse(row.dataset.categories), snippet: row.querySelector('.search-extract') };
+        });
+        var selected = '';
+        function readCategory() {
+            var param = new URL(location.href).searchParams.get('category');
+            selected = filters.some(function (item) { return item.dataset.category === param; }) ? param : '';
+        }
         function filterArchive() {
             var words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
             var count = 0;
+            filters.forEach(function (item) {
+                if (item.dataset.category === selected) item.setAttribute('aria-current', 'true');
+                else item.removeAttribute('aria-current');
+            });
             rows.forEach(function (row) {
-                row.hidden = !words.every(function (word) { return row.dataset.search.includes(word); });
-                if (!row.hidden) count++;
+                row.el.hidden = (selected !== '' && !row.categories.includes(selected)) ||
+                    !words.every(function (word) { return row.meta.includes(word) || row.text.includes(word); });
+                row.snippet.hidden = true;
+                if (row.el.hidden) return;
+                count++;
+                var bodyWord = words.find(function (word) { return !row.meta.includes(word); });
+                if (!bodyWord) return;
+                var at = row.text.indexOf(bodyWord), original = row.el.dataset.prose;
+                var start = Math.max(0, at - 18), end = Math.min(original.length, at + bodyWord.length + 32);
+                row.snippet.textContent = (start ? '…' : '') + original.slice(start, end) + (end < original.length ? '…' : '');
+                row.snippet.hidden = false;
             });
             document.querySelectorAll('.archive-month').forEach(function (month) {
                 month.hidden = !month.querySelector('.archive-row:not([hidden])');
@@ -52,6 +74,21 @@
             document.getElementById('search-count').textContent = count + ' 篇文章';
             document.getElementById('search-empty').hidden = count > 0;
         }
+        filters.forEach(function (item) {
+            item.addEventListener('click', function (event) {
+                if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                selected = item.dataset.category;
+                var url = new URL(location.href);
+                url.hash = '';
+                if (selected) url.searchParams.set('category', selected);
+                else url.searchParams.delete('category');
+                if (url.href !== location.href) history.pushState(null, '', url);
+                filterArchive();
+            });
+        });
+        readCategory();
+        filterArchive();
         search.addEventListener('input', filterArchive);
         function followArchiveAnchor(hash, scroll) {
             if (hash === '#search') {
@@ -60,6 +97,7 @@
             } else if (/^#month-\d{4}-\d{2}$/.test(hash)) {
                 var month = document.getElementById(hash.slice(1));
                 if (!month) return;
+                selected = '';
                 search.value = '';
                 filterArchive();
                 if (scroll) month.scrollIntoView({ block: 'start' });
@@ -78,6 +116,7 @@
             if (location.hash !== url.hash) history.pushState(null, '', url.hash);
             followArchiveAnchor(url.hash, true);
         });
+        window.addEventListener('popstate', function () { readCategory(); filterArchive(); });
         window.addEventListener('hashchange', function () { followArchiveAnchor(location.hash, true); });
         followArchiveAnchor(location.hash, false);
     }

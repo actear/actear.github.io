@@ -1,20 +1,46 @@
-<% const firstPage = !page.current || page.current === 1; %>
-<div class="shell">
-    <% if (firstPage) { %>
-    <section class="hero" data-enter aria-labelledby="hero-title">
-        <div class="hero-copy">
-            <h1 id="hero-title"><span class="hero-title-text"><%= config.title %><span class="title-dot">.</span></span></h1>
-            <p class="hero-subtitle"><%= config.subtitle %></p>
-            <div class="hero-actions"><a class="button button-primary" href="#latest">读最近的文章 <span aria-hidden="true">↓</span></a><a class="button button-secondary" href="<%- url_for('/about/') %>">关于我 <span aria-hidden="true">↗</span></a></div>
-        </div>
-        <figure class="hero-figure">
-            <button type="button" class="hero-photo" data-photo="<%- url_for(theme.hero) %>" aria-label="放大首页照片"><img data-enter-media src="<%- url_for(theme.hero) %>" alt="路牌旁的摩托车合影" width="509" height="660" fetchpriority="high"><span class="photo-expand" aria-hidden="true">↗</span></button>
-        </figure>
-    </section>
+<%
+    const firstPage = !page.current || page.current === 1;
+    const pagePosts = page.posts.toArray();
+    const published = firstPage ? site.posts.sort('date', -1).toArray().filter(p => !p.secret) : [];
+    const lead = published.find(p => p.categories.toArray().some(c => c.name === '周报')) || published[0];
+    const feature = lead && published.find(p => p.path !== lead.path && is_photo_essay(p));
+    const rest = pagePosts.filter(p => (!lead || p.path !== lead.path) && (!feature || p.path !== feature.path));
+%>
+<div class="shell edition">
+    <% if (lead) {
+        const match = lead.title.match(/^(第\s*\d+\s*周)\s*[：:]\s*(.+)$/);
+        const headline = match ? match[2] : lead.title;
+        const comma = headline.indexOf('，');
+    %>
+    <div class="edition-mast">
+        <div>个人博客<small><%= config.subtitle %></small></div>
+        <span class="edition-name" aria-hidden="true"><%= config.title %><i>.</i></span>
+        <time datetime="<%= date(lead.date, 'YYYY-MM-DD') %>"><%= date(lead.date, 'YYYY') %><small><%= date(lead.date, 'M 月 D 日') %></small></time>
+    </div>
+    <div class="edition-grid<%= feature ? '' : ' text-only' %>" data-enter>
+        <section class="edition-lead" aria-labelledby="lead-title">
+            <div class="edition-rule"><span><%= match ? '本期周报' : '最近文章' %></span><time datetime="<%= date(lead.date,'YYYY-MM-DD') %>"><%= date(lead.date,'YYYY.MM.DD') %></time></div>
+            <h1 id="lead-title"><a href="<%- url_for(lead.path) %>"><% if (match) { %><small><%= match[1] %><span class="visually-hidden">：</span></small><% } %><span data-enter-title><% if (comma !== -1) { %><%= headline.slice(0, comma + 1) %><br><%= headline.slice(comma + 1) %><% } else { %><%= headline %><% } %></span></a></h1>
+            <p class="edition-deck"><%= truncate(journal_text(lead.excerpt || lead.content), { length: 130, omission:'…' }) %></p>
+            <a class="button button-primary edition-read" href="<%- url_for(lead.path) %>"><%= match ? '读这篇周报' : '读这篇文章' %> <span aria-hidden="true">→</span></a>
+        </section>
+        <% if (feature) { %>
+        <aside class="edition-side" aria-label="随笔选读">
+            <div class="edition-rule"><span>翻到一篇随笔</span></div>
+            <a class="essay-teaser" href="<%- url_for(feature.path) %>">
+                <img src="<%- url_for(feature.cover) %>" alt="<%= feature.cover_alt %>" <% if (feature.cover_width && feature.cover_height) { %>width="<%= feature.cover_width %>" height="<%= feature.cover_height %>"<% } %>>
+                <div><time datetime="<%= date(feature.date,'YYYY-MM-DD') %>"><%= date(feature.date,'MM.DD') %></time><h2><%= feature.title %></h2><span aria-hidden="true">↗</span></div>
+            </a>
+        </aside>
+        <% } %>
+    </div>
     <% } %>
-    <section class="latest<%= firstPage ? '' : ' paged-list' %>" id="latest" aria-labelledby="latest-title">
-        <div class="section-head"><% if (firstPage) { %><h2 id="latest-title">文章</h2><% } else { %><h1 id="latest-title">继续翻阅</h1><% } %><a class="button button-secondary" href="<%- url_for('/archives/') %>">全部 <%= site.posts.length %> 篇 <span aria-hidden="true">↗</span></a></div>
-        <div class="home-columns"><div class="post-list"><% page.posts.forEach(post => { %><%- partial('_partial/post-card', { post }) %><% }); %><%- partial('_partial/pagination') %></div>
-        <aside class="home-aside" aria-label="按分类阅读"><span class="eyebrow">按分类阅读</span><% site.categories.toArray().sort((a,b) => b.length-a.length).forEach(category => { %><a class="category-shortcut" href="<%- url_for(category.path) %>"><span><%= category.name %></span><small><%= category.length %> 篇 ↗</small></a><% }); %><div class="aside-note"><a class="button button-secondary" href="<%- url_for('/subscribe/') %>">订阅文章 <span aria-hidden="true">↗</span></a></div></aside></div>
+    <section class="ledger" id="latest" aria-labelledby="latest-title">
+        <div class="ledger-head">
+            <% if (lead) { %><h2 id="latest-title"><%= rest.length ? '前几篇' : '文章目录' %></h2><% } else { %><h1 id="latest-title"><%= firstPage ? '文章' : '继续翻阅' %></h1><% } %>
+            <a class="button button-secondary" href="<%- url_for('/archives/') %>">全部 <%= site.posts.length %> 篇 <span aria-hidden="true">→</span></a>
+        </div>
+        <% rest.forEach(post => { %><%- partial('_partial/journal-row',{post, searchable:false}) %><% }); %>
+        <%- partial('_partial/pagination') %>
     </section>
 </div>

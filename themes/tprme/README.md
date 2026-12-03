@@ -7,7 +7,7 @@ Hexo 的独立 EJS 主题。用原生 CSS 和 JavaScript 实现，不依赖 Vue�
 - `layout/`：首页、文章页、归档、分类、标签与公共模板。
 - `source/css/site.css`：深浅配色、排版、响应式布局。
 - `source/js/site.js`：主题切换、归档搜索、图片预览、代码复制、阅读进度与目录。
-- `source/js/hero-motion.js`：首页标题、按钮和照片的入场。
+- `source/js/hero-motion.js`：首页周报标题、阅读按钮和随笔入口的入场。
 - 站点 `source/js/nav-preview.js` 和 `source/css/nav-preview.css`：归档、分类和标签共用的导航面板。
 - `layout/_partial/nav-preview.ejs`：构建时从文章、分类和标签生成快捷入口。
 
@@ -29,7 +29,11 @@ npm run build
 npm run check
 ```
 
-正文和旧链接保持不变，首页分页从第 2 页起不再显示 hero。代码在构建时高亮；图片完整显示，点击可查看原图。搜索在本地筛选标题、标签和分类，不发送请求。
+首页头版取最新周报，旁栏选有封面的随笔；第 2 页起只列文章。归档按月排列，分类与正文搜索可组合，搜索词不发送到服务器。
+
+照片随笔在 front matter 里指定 `cover`、`cover_alt`，可加原图宽高 `cover_width`、`cover_height` 和从正文选取的 `cover_quote`。文章页把照片移到标题旁，RSS 仍保留原来的位置。普通配图和截图不自动当封面。
+
+确有后续时，在原段落下写一条 Markdown 引用，以「后来呢：」开头，链接到后文的具体小节。`npm run check` 会检查目标和锚点。没有后续的文章不用加。
 
 目前所有文章都是公开文章。以后若加入 `secret` 加密文章，主题会中止构建，避免正文意外公开；需要先接入解密功能。
 

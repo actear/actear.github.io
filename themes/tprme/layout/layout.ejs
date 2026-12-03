@@ -1,5 +1,4 @@
 <%
-    const articlePage = is_post();
     let view = 'post';
     if (is_home()) view = 'index';
     if (is_archive()) view = 'archives';
@@ -14,12 +13,12 @@
     const shareImage = page.cover || asset_url('/images/share-actear.webp');
 %>
 <!doctype html>
-<html lang="<%= config.language %>">
+<html lang="<%= config.language %>" data-layout="<%= view %>">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#f8f9fb">
+    <meta name="theme-color" content="<%= view === 'archives' ? '#f5f8f6' : '#f7f4ec' %>">
     <meta name="author" content="<%= config.author %>">
     <meta name="description" content="<%= description %>">
     <% if (page.nofollow) { %><meta name="robots" content="noindex, follow"><% } %>
@@ -37,7 +36,7 @@
         try { theme = localStorage.getItem('ly-theme'); } catch (_) {}
         if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         document.documentElement.dataset.theme = theme;
-        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#101216' : '#f8f9fb';
+        if (theme === 'dark') document.querySelector('meta[name="theme-color"]').content = '#1a1b18';
         var navigation = performance.getEntriesByType('navigation')[0];
         if (!location.hash && (!navigation || navigation.type !== 'back_forward') && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
             var root = document.documentElement;
