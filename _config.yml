@@ -99,7 +99,7 @@ exclude:
 ignore:
 
 # Extensions
-theme: tprme
+theme: actear
 
 # 归档按年份/月份分组会显得很乱，关掉（LostStar 主题建议）
 archive_generator:
