@@ -109,11 +109,12 @@ window.addEventListener('keyup',e=>keys.delete(e.code))
 let ceiling=software?.9:Math.min(devicePixelRatio,mobile?1.8:1.7)
 let resolution=ceiling
 function resize(){
- let w=innerWidth,h=innerHeight
+ const {w,h}=fitStage()
  renderer.setPixelRatio(Math.min(resolution,Math.sqrt((mobile?2350000:3900000)/(w*h))))
  renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()
 }
-window.addEventListener('resize',resize)
+window.addEventListener('resize',()=>{quiet();resize()})
+window.addEventListener('pageshow',()=>{if(sceneReady)resize()})
 let time=0,then=0,frames=0,slow=0,fast=0,restoring=false,ready=false
 // Track sustained changes (especially the reflection pass in rain).
 // A longer recovery window keeps marginal devices from oscillating.

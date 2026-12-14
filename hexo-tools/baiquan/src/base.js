@@ -5,7 +5,26 @@ let seed=1946
 function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
 const rn=(a,b)=>a+(b-a)*rand(),pick=a=>a[Math.floor(rand()*a.length)]
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(57,1,.16,770),view=$('view')
-const mobile=matchMedia('(pointer:coarse)').matches
+const mobile=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+const stage=$('stage')
+let turned=false
+// Some in-app browsers keep a portrait viewport even when the phone is sideways.
+// Keep one landscape coordinate system for the camera, HUD and touch input.
+function fitStage(){
+ const width=innerWidth,height=innerHeight
+ turned=mobile&&height>width
+ const w=turned?height:width,h=turned?width:height
+ stage.classList.toggle('turned',turned)
+ stage.classList.toggle('compact',w>=h&&h<=530&&w>=480)
+ stage.style.width=w+'px'
+ stage.style.setProperty('--play-height',h+'px')
+ return {w,h}
+}
+function playPoint(e,rect){
+ const x=e.clientX,y=e.clientY
+ return turned?{x:y-rect.top,y:rect.right-x}:{x:x-rect.left,y:y-rect.top}
+}
+fitStage()
 let renderer
 try{renderer=new T.WebGLRenderer({canvas:view,antialias:false,alpha:false,powerPreference:'high-performance'})}catch(e){$('boot').innerHTML='<b>浏览器未能开启 WebGL 2</b><p>如果在微信里，请点右上角「…」，选择在浏览器打开。也可以用新版 Chrome、Edge 或 Safari 打开此链接。</p>';throw e}
 renderer.shadowMap.enabled=true

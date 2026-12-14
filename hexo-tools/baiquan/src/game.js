@@ -23,7 +23,8 @@ function beginMatch(){
 }
 function stats(){
  let m=match
- $('stats').innerHTML='<b>'+(m.done?'挑战结束':'点球挑战　'+Math.min(m.shot+1,5)+' / 5')+'</b><p>'+(m.done?'进球 '+m.goals+'　命中金环 '+m.bonus+'　最佳 '+m.best+' 分':'移动指针或轻点球门瞄准，空格射门。命中金环加 1 分。')+'</p>'
+ const hint=mobile?'轻点球门瞄准，再点「射门」。':'移动指针瞄准，空格射门。'
+ $('stats').innerHTML='<b>'+(m.done?'挑战结束':'点球挑战　'+Math.min(m.shot+1,5)+' / 5')+'</b><p>'+(m.done?'进球 '+m.goals+'　命中金环 '+m.bonus+'　最佳 '+m.best+' 分':hint+'命中金环加 1 分。')+'</p>'
 }
 function stopMatch(){
  if(!match)return
@@ -33,7 +34,8 @@ function stopMatch(){
 }
 function aim(e){
  if(!match||match.hoops||match.air||match.done)return
- let a=new V(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2,.5).unproject(cam).sub(cam.position).normalize()
+ const p=playPoint(e,view.getBoundingClientRect())
+ let a=new V(p.x/view.clientWidth*2-1,1-p.y/view.clientHeight*2,.5).unproject(cam).sub(cam.position).normalize()
  let b=cam.position.clone().addScaledVector(a,(57-cam.position.x)/a.x)
  match.z=clamp(b.z,FZ-5,FZ+5);match.y=clamp(b.y,.23,3.38)
 }

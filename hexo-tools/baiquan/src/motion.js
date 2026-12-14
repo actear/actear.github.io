@@ -145,7 +145,8 @@ function updateCam(dt){
  if(cam.fov!==fov){cam.fov=fov;cam.updateProjectionMatrix()}
 }
 function adjustStick(e){
- let r=$('stick').getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,k=Math.max(r.width*.311,Math.hypot(dx,dy))
+ const r=$('stick').getBoundingClientRect(),p=playPoint(e,r)
+ const dx=p.x-r.width/2,dy=p.y-r.height/2,k=Math.max(r.width*.311,Math.hypot(dx,dy))
  joy=[dx/k,dy/k];$('stick').firstElementChild.style.transform='translate('+joy[0]*33+'px,'+joy[1]*33+'px)'
 }
 $('stick').onpointerdown=e=>{stickID=e.pointerId;e.currentTarget.setPointerCapture(stickID);adjustStick(e)}
@@ -155,14 +156,15 @@ view.onpointerdown=e=>{
  if(modal||tour)return
  if(match){aim(e);view.setPointerCapture(e.pointerId);return}
  if(e.button!==0)return
- look={id:e.pointerId,x:e.clientX,y:e.clientY};view.setPointerCapture(e.pointerId)
+ look={id:e.pointerId,...playPoint(e,view.getBoundingClientRect())};view.setPointerCapture(e.pointerId)
 }
 view.onpointermove=e=>{
  if(match){if(!modal)aim(e);return}
  if(!look||look.id!==e.pointerId||modal||tour)return
  let f=(e.pointerType==='touch'?.0053:.00375)*zoom
- pose.yaw-=(e.clientX-look.x)*f;pose.pitch=clamp(pose.pitch-(e.clientY-look.y)*f,-1.49,flying?-.16:1.41)
- look.x=e.clientX;look.y=e.clientY
+ const p=playPoint(e,view.getBoundingClientRect())
+ pose.yaw-=(p.x-look.x)*f;pose.pitch=clamp(pose.pitch-(p.y-look.y)*f,-1.49,flying?-.16:1.41)
+ look.x=p.x;look.y=p.y
 }
 view.onlostpointercapture=()=>look=null
 view.addEventListener('wheel',e=>{if(!modal&&!match&&!tour){e.preventDefault();if(flying)flyHeight=clamp(flyHeight+e.deltaY*.066,36,185);else zoom=clamp(zoom+e.deltaY*.00078,.66,1.17)}},{passive:false})
