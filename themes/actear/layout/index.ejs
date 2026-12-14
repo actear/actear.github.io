@@ -3,8 +3,7 @@
     const pagePosts = page.posts.toArray();
     const published = firstPage ? site.posts.sort('date', -1).toArray().filter(p => !p.secret) : [];
     const lead = published.find(p => p.categories.toArray().some(c => c.name === '周报')) || published[0];
-    const feature = lead && published.find(p => p.path !== lead.path && is_photo_essay(p));
-    const rest = pagePosts.filter(p => (!lead || p.path !== lead.path) && (!feature || p.path !== feature.path));
+    const rest = pagePosts.filter(p => !lead || p.path !== lead.path);
 %>
 <div class="shell edition">
     <% if (lead) {
@@ -17,22 +16,23 @@
         <span class="edition-name" aria-hidden="true"><%= config.title %><i>.</i></span>
         <time datetime="<%= date(lead.date, 'YYYY-MM-DD') %>"><%= date(lead.date, 'YYYY') %><small><%= date(lead.date, 'M 月 D 日') %></small></time>
     </div>
-    <div class="edition-grid<%= feature ? '' : ' text-only' %>" data-enter>
+    <div class="edition-grid" data-enter>
         <section class="edition-lead" aria-labelledby="lead-title">
             <div class="edition-rule"><span><%= match ? '本期周报' : '最近文章' %></span><time datetime="<%= date(lead.date,'YYYY-MM-DD') %>"><%= date(lead.date,'YYYY.MM.DD') %></time></div>
             <h1 id="lead-title"><a href="<%- url_for(lead.path) %>"><% if (match) { %><small><%= match[1] %><span class="visually-hidden">：</span></small><% } %><span data-enter-title><% if (comma !== -1) { %><%= headline.slice(0, comma + 1) %><br><%= headline.slice(comma + 1) %><% } else { %><%= headline %><% } %></span></a></h1>
             <p class="edition-deck"><%= truncate(journal_text(lead.excerpt || lead.content), { length: 130, omission:'…' }) %></p>
             <a class="button button-primary edition-read" href="<%- url_for(lead.path) %>"><%= match ? '读这篇周报' : '读这篇文章' %></a>
         </section>
-        <% if (feature) { %>
-        <aside class="edition-side" aria-label="随笔选读">
-            <div class="edition-rule"><span>翻到一篇随笔</span></div>
-            <a class="essay-teaser" href="<%- url_for(feature.path) %>">
-                <img src="<%- url_for(feature.cover) %>" alt="<%= feature.cover_alt %>" <% if (feature.cover_width && feature.cover_height) { %>width="<%= feature.cover_width %>" height="<%= feature.cover_height %>"<% } %>>
-                <div><time datetime="<%= date(feature.date,'YYYY-MM-DD') %>"><%= date(feature.date,'MM.DD') %></time><h2><%= feature.title %></h2></div>
+        <aside class="edition-side" aria-label="我的母校">
+            <a class="campus-teaser" href="<%- url_for('/baiquan/') %>">
+                <div class="edition-rule"><span>我的母校</span></div>
+                <img src="<%- asset_url('/images/baiquan-campus.webp') %>" width="1440" height="900" alt="拜泉一中校园漫游中的红色教学楼和操场">
+                <div class="campus-caption">
+                    <h2>云游拜泉一中</h2>
+                    <span>进入校园 <span aria-hidden="true">→</span></span>
+                </div>
             </a>
         </aside>
-        <% } %>
     </div>
     <% } %>
     <section class="ledger" id="latest" aria-labelledby="latest-title">

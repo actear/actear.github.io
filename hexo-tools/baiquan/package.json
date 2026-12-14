@@ -1,0 +1,18 @@
+{
+  "name": "baiquan-campus",
+  "version": "1.2.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "check": "node build.cjs --check"
+  },
+  "dependencies": {
+    "three": "0.171.0",
+    "esbuild": "0.24.2"
+  },
+  "description": "拜泉县第一中学 · 云逛校园，Three.js 离线四景漫游游戏",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,235 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#18374c"><title>拜泉县第一中学 · 云逛校园</title>
+<link rel="canonical" href="https://actear.github.io/baiquan/">
+<link rel="icon" href="/favicon.svg">
+<meta name="description" content="云游拜泉一中，从校门走到操场，看看晴天、雨天、夕阳和雪天的校园。">
+<meta property="og:title" content="云游拜泉一中">
+<meta property="og:image" content="https://actear.github.io/images/baiquan-campus.webp">
+<meta property="og:url" content="https://actear.github.io/baiquan/">
+<meta property="og:type" content="website">
+<!-- https://github.com/Feiye-Ye/baiquan-campus/releases/tag/v1.2.0
+MIT License
+
+Copyright (c) 2026 Baiquan Campus contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+-->
+<style>
+:root{--ink:#1b3342;--blue:#2166a1;--sea:#145872;--gold:#ffdd84;--paper:#fffdf6;--safe:max(24px,env(safe-area-inset-left));--bot:max(24px,env(safe-area-inset-bottom));font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;color:var(--ink);font-size:14px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body,html{margin:0;overflow:hidden;width:100%;height:100%;background:#a6d6f4;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
+button,a{font:inherit;color:inherit;cursor:pointer}button{border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .16s,background .16s,box-shadow .16s;white-space:nowrap}
+button:hover{transform:translateY(-2px)}button:active{transform:scale(.963)}button:focus-visible,a:focus-visible{outline:solid #ffbf48 3px;outline-offset:3px}
+svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+[hidden]{display:none!important}#view,.cover,#boot,#veil{position:fixed;inset:0;width:100%;height:100%}#view{display:block;cursor:grab;touch-action:none;outline:0}#view:active{cursor:grabbing}
+.cover{pointer-events:none;background:linear-gradient(180deg,rgba(16,43,70,.22),transparent 19%,transparent 76%,rgba(13,34,48,.24)),radial-gradient(ellipse,transparent 62%,rgba(15,37,53,.07))}
+#boot{z-index:99;background:linear-gradient(#16223842,#17213290 54%,#142539a8),url(/images/baiquan-campus.webp) center/cover #18374c;color:white;display:grid;place-content:center;text-align:center;transition:opacity .5s;padding:24px;text-shadow:0 1px 8px #142539}
+#boot b{letter-spacing:4px;font-size:25px}#boot p{opacity:.82;letter-spacing:2px}#boot i{display:block;width:175px;margin:8px auto;height:3px;background:#ffffff33;border-radius:4px;overflow:hidden}#boot i:after{content:"";display:block;width:55%;height:100%;background:var(--gold);animation:load 1.2s ease-in-out infinite alternate}
+@keyframes load{to{transform:translateX(85%)}}
+#veil{z-index:4;background:#102a3b;opacity:0;pointer-events:none;transition:opacity .26s}
+header,#base,#touchbar,#guide,#match,#toast,#prompt,#goal,#reticle,#ballTap,#flynote{position:fixed;z-index:5}
+header{top:max(22px,env(safe-area-inset-top));left:var(--safe);right:var(--safe);display:flex;align-items:flex-start;justify-content:space-between;gap:8px;pointer-events:none}
+header>*{pointer-events:auto}
+#identity{display:flex;gap:12px;align-items:center;text-shadow:0 1px 4px #153449bd,0 2px 12px #15344999;color:white;pointer-events:none}
+#brand{width:54px;height:54px;border-radius:50%;box-shadow:0 4px 14px #17385629;background:#fffdf4;border:2px solid white}
+h1{font-family:"Songti SC","STSong","SimSun",serif;font-weight:900;letter-spacing:2.4px;font-size:25px;line-height:1.26;margin:0 0 4px}
+.sub{display:flex;align-items:center;gap:9px;font-size:12px;letter-spacing:1.6px;font-weight:600}
+.sub i{height:10px;width:1px;background:#ffffffa8}.sub svg{height:14px;width:14px}
+#location{letter-spacing:.65px;display:inline-flex;gap:3px;align-items:center}
+.glass{background:#fffef7ed;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);border:1px solid #ffffffb3;box-shadow:0 4px 22px #071a301c,0 1px 2px #00132914}
+.dark{color:white;border:1px solid #ffffff3d;background:rgba(17,40,57,.79);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 4px 19px #001d2926}
+#controls,.tools,.row,.center,.sheetHead,.cap,.tag,#actions,#guide,#match,#tips,#prompt,.topline{display:flex;align-items:center}
+#controls{gap:11px;position:relative}
+.tools,.pill{border-radius:28px;height:46px}
+.tools{padding:0 3px;gap:1px}
+.tools button,.round{width:41px;height:40px;border-radius:50%}
+.tools button:hover,.round:hover,.option:hover{background:#15384b10;transform:none}
+.pill{padding:0 19px;font-weight:650;letter-spacing:.45px}
+#weather{padding:0 13px 0 16px}#weather svg:first-child{color:var(--weather-ink,#d9901b);width:22px;height:22px}#weather svg:last-child{width:15px}
+#weatherList{position:absolute;right:0;top:57px;padding:7px;border-radius:20px;width:185px}
+.option{width:100%;border-radius:14px;justify-content:flex-start;padding:11px;font-weight:600}.option small{font-size:11px;margin-left:auto;opacity:.68}.option.sel{background:#e1edf0;color:var(--sea)}
+#base{left:var(--safe);bottom:var(--bot);right:var(--safe);display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none}
+#base>*{pointer-events:auto}
+#mini{display:block;width:215px;padding:6px 6px 0;border-radius:19px;overflow:hidden;font-size:12px;font-weight:640}
+#miniCanvas{border-radius:13px;display:block;width:100%;aspect-ratio:2/1;background:#e3ebdc}
+.cap{gap:6px;height:34px;padding:0 7px;letter-spacing:1px}.cap svg{width:16px}.cap kbd{margin-left:auto}
+kbd{font:600 11px ui-sans-serif,system-ui,sans-serif;min-width:21px;display:inline-flex;align-items:center;justify-content:center;line-height:20px;padding:0 5px;border-radius:5px;background:#fff2;border:1px solid #fff6;color:white;letter-spacing:0}
+.glass kbd{color:#395261;border-color:#58718438;background:#dde8ea88;line-height:18px}
+#tips{position:absolute;left:50%;bottom:0;transform:translateX(-50%);gap:17px;min-height:44px;padding:8px 16px;border-radius:24px;font-size:12px;font-weight:520;white-space:nowrap;pointer-events:none}
+#tips span{display:flex;align-items:center;gap:6px}#tips svg{width:17px;height:18px}
+#actions{flex-direction:column;gap:10px;align-items:flex-end}
+.go{background:var(--gold);color:#293630;box-shadow:0 4px 20px #181d222b,inset 0 1px #ffefb1}
+.go:hover{background:#ffe59d}#start{font-size:15px;min-width:142px;height:49px}
+#book{font-size:13px;min-width:142px;height:41px;padding:0 14px}
+#tally{font-weight:750;font-size:12px;letter-spacing:1px;color:var(--gold);font-variant-numeric:tabular-nums}
+#prompt{bottom:calc(var(--bot) + 71px);left:50%;transform:translateX(-50%);font-size:14px;gap:8px;white-space:nowrap}
+#prompt button{border-radius:24px;height:42px;padding:0 14px;gap:7px;font-weight:600}
+#prompt svg{color:#bd692a}#prompt .dark svg{color:var(--gold)}
+#toast,#flynote{top:99px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;font-size:13px;padding:11px 19px;border-radius:24px;max-width:86vw;pointer-events:none;transition:opacity .4s}
+#toast{z-index:12;text-align:center}#flynote{top:auto;bottom:calc(var(--bot) + 65px);font-weight:600}
+#guide,#match{bottom:var(--bot);left:50%;transform:translateX(-50%);border-radius:24px;width:min(540px,92vw);padding:16px 19px;gap:15px}
+#guide{overflow:hidden}#guideText,#stats{flex:1;min-width:0}
+#guideText div{font-size:12px;color:#f6d784;margin-bottom:4px}
+#guideText b,#stats b{font-size:18px;letter-spacing:1px}
+#guideText p,#stats p{line-height:1.5;margin:5px 0 0;font-size:13px;color:#f4f7fc}
+#guide .row,#match .row{flex:none;gap:3px}
+.dark .round:hover{background:#ffffff21}.dark .round{width:35px;height:35px}
+#band{position:absolute;bottom:0;left:0;background:#ffda80;height:3px;width:0}
+#goal{bottom:calc(50% + 39px);left:50%;transform:translateX(-50%);color:white;text-shadow:0 2px 16px #122c48af;font-size:31px;font-weight:850;pointer-events:none}
+#reticle{width:26px;height:26px;border:2px solid white;border-radius:50%;box-shadow:0 0 5px #142c3b70;transform:translate(-50%,-50%);pointer-events:none}
+#reticle:after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#ffbe47;transform:translate(-50%,-50%)}
+#shade{position:fixed;z-index:10;inset:0;background:#071b30a1;display:flex;align-items:center;justify-content:center;padding:3vh 3vw;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);touch-action:pan-y}
+.sheet{max-height:94svh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;position:relative;border:1px solid #ffffff55;border-radius:28px;width:min(790px,95vw);padding:25px;background:var(--paper);box-shadow:0 16px 70px #0916214f}
+.sheetHead{gap:12px;justify-content:space-between;margin-bottom:18px}
+.sheetHead h2{margin:0 0 4px;font-size:23px;letter-spacing:1px}
+.desc{color:#657785;line-height:1.6;font-size:13px}
+.sheetHead .round{background:#eaece8;flex:none}
+.sheetHead .round:hover{background:#dce4e4}
+#mapWrap{position:relative;overflow:hidden;border-radius:18px;background:#d9e8ce;aspect-ratio:2/1;box-shadow:inset 0 0 0 1px #14252c12}
+#bigmap{width:100%;height:100%;display:block}
+.pin{width:31px;height:31px;position:absolute;transform:translate(-50%,-50%);box-shadow:0 1px 6px #19374e69;border-radius:50%;border:2px solid white;font-weight:700;background:#1e566b;color:#fff}
+.pin:hover{transform:translate(-50%,-50%) scale(1.15);background:#158ba1}
+.pin.done,.done .num{color:#49402b;background:#ffce62}
+#points{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}
+.pt{border:1px solid #203a4819;justify-content:flex-start;background:white;border-radius:14px;padding:10px;gap:9px;font-size:13px;font-weight:600}
+.pt:hover,.collect:hover{border-color:#28668266;background:#e8f1ee}
+.pt .num{border-radius:50%;width:23px;height:23px;background:#1f596e;color:white;display:grid;place-items:center;font-size:11px}
+.pt.done .num{background:#ffdc81;color:#52472b}
+.endbar{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.endbar button{font-size:13px;font-weight:650;color:var(--sea);padding:5px}
+small a,.help a{color:var(--sea);text-decoration:underline;text-underline-offset:2px}small{font-size:11px;color:#70808a}
+#stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.collect{display:flex;flex-direction:column;align-items:center;border:1px dashed #bac8c9;border-radius:15px;background:#f5f4ed;padding:10px 3px;gap:6px}
+.mark{display:grid;place-items:center;width:69px;height:69px;position:relative;color:#92a0a6;border:1.7px dashed;border-radius:50%;margin-bottom:3px;transform:rotate(-7deg)}
+.mark:after{content:"";position:absolute;inset:4px;border:1.5px solid;border-radius:50%;opacity:.8}
+.mark:before{content:attr(data-num);position:absolute;bottom:8px;font:bold 10px Georgia;letter-spacing:1px}
+.mark svg{width:30px;height:30px;stroke-width:1.45;transform:translateY(-3px)}
+.done .mark{border-style:solid;color:#c3422c}.done:nth-child(even) .mark{color:#167778;transform:rotate(6deg)}.collect.done{background:#fffdf7;border-style:solid;border-color:#efdbb0}
+.collect b{font-weight:650;font-size:14px}.collect small{font-size:11.5px}
+#helpPage,#photoPage{width:min(655px,94vw)}
+.help{line-height:1.8;font-size:14px}
+.help h3{font-size:15px;margin:16px 0 4px}.help p{margin:0 0 8px;color:#53656d}
+.help .pair{display:grid;grid-template-columns:1fr 1fr;gap:7px 15px;margin-bottom:16px}
+.pair span{background:#f1f2eb;border-radius:10px;padding:8px 12px;font-size:13px}
+.pair b{display:inline-block;min-width:44%;color:#185671}
+.help details{padding:11px 0;border-top:1px solid #23373c26}
+.help summary{cursor:pointer;font-weight:650}.help details p{font-size:13px;margin-top:8px}
+#photoImg{display:block;width:100%;max-height:60svh;object-fit:contain;user-select:auto;-webkit-user-select:auto}
+#save{display:inline-flex;align-items:center;border-radius:24px;background:#19586a;padding:12px 22px;color:white;font-weight:600;text-decoration:none;gap:7px}
+#touchbar{display:none;bottom:var(--bot);left:var(--safe);right:var(--safe);align-items:flex-end;justify-content:space-between;pointer-events:none}
+#touchbar>*{pointer-events:auto}#stick{height:114px;width:114px;border-radius:50%;position:relative;touch-action:none;background:#16354846;border:2px solid #fff8;box-shadow:0 2px 14px #07152623;backdrop-filter:blur(2px)}
+#stick i{position:absolute;left:32px;top:32px;width:46px;height:46px;background:#fff9;border:1.5px solid white;border-radius:50%;box-shadow:0 3px 12px #0a172834}
+#stick:before{content:"";position:absolute;inset:9px;border:1px dashed #ffffff80;border-radius:50%}
+#touchbar .round{width:47px;height:47px}
+@media (max-width:1050px){#mini{width:177px}#tips{gap:10px;font-size:11px;padding:8px 13px}.pill{padding:0 14px}#start,#book{min-width:125px}}
+@media (max-width:825px){#tips{display:none}#prompt{bottom:calc(var(--bot) + 38px)}#mini{width:151px}.cap{height:29px;font-size:11px}.cap kbd{display:none}}
+@media (pointer:coarse),(max-width:720px){
+:root{--safe:max(14px,env(safe-area-inset-left));--bot:max(18px,env(safe-area-inset-bottom))}
+header{top:max(15px,env(safe-area-inset-top))}
+h1{font-size:19px;letter-spacing:.8px}#identity{gap:8px}#brand{width:42px;height:42px}.sub{font-size:10px;letter-spacing:.5px;gap:4px}
+#tips,kbd,#full,#weather span,#weather svg:last-child{display:none}
+.tools,.pill{height:39px}.tools button{width:34px;height:34px}.tools button svg{width:18px}#weather{padding:0;width:39px}#controls{gap:6px}#weatherList{top:46px}
+#base{top:calc(max(15px,env(safe-area-inset-top)) + 57px);bottom:auto;align-items:flex-start}#mini{width:121px;border-radius:13px;padding:4px 4px 0}.cap{padding:0 4px;height:24px}.cap svg{height:13px}
+#actions{gap:6px}#book,#start{font-size:12px;min-width:98px;height:34px;padding:0 11px;gap:5px}#book svg,#start svg{width:16px}#tally{font-size:11px}
+#touchbar{display:flex}#prompt{bottom:calc(var(--bot) + 130px);font-size:12px;gap:5px}#prompt button{height:37px;padding:0 11px}
+#flynote{bottom:calc(var(--bot) + 132px);max-width:93vw;text-align:center;font-size:12px}#toast{top:30%;font-size:12px}
+.sheet{padding:15px;border-radius:20px}.sheetHead h2{font-size:20px}.sheetHead{margin-bottom:12px}#points{grid-template-columns:repeat(2,1fr);gap:6px}.pt{padding:7px;font-size:12px}#stamps{grid-template-columns:repeat(3,1fr);gap:7px}.collect{padding:10px 3px}.mark{width:55px;height:55px}.mark svg{width:24px;height:24px}.mark:before{font-size:8px;bottom:6px}.pin{width:24px;height:24px;font-size:11px}.help .pair{grid-template-columns:1fr}.desc{font-size:12px}
+#guide,#match{gap:6px;padding:14px}#guideText p,#stats p{font-size:12px}#guideText b,#stats b{font-size:15px}#guide .row{display:grid;grid-template-columns:1fr 1fr}
+}
+@media (max-width:380px){#brand{display:none}h1{font-size:17px}#controls{gap:4px}.tools button{width:29px}#stick{transform:scale(.88);transform-origin:bottom left}}
+@media (max-height:530px) and (orientation:landscape){:root{--bot:11px;--safe:max(15px,env(safe-area-inset-left))}header{top:max(10px,env(safe-area-inset-top))}#brand{width:38px;height:38px}h1{font-size:18px}#base{top:65px}#stick{transform:scale(.87);transform-origin:bottom left}#mini{width:108px}#prompt,#flynote{bottom:calc(var(--bot) + 8px)}#stamps{grid-template-columns:repeat(3,1fr)}#tips{display:none}#mapWrap{max-height:44svh;margin:auto}#points{grid-template-columns:repeat(3,1fr)}.sheet{padding:12px}#guide{width:min(520px,80vw)}#toast{top:19%}}
+.cap i,#tips i,.pill i,.endbar i,#play i{display:inline-flex;font-style:normal}#stamps .collect small{max-width:98%}@media(max-width:520px){#stamps .collect small{font-size:10px}.pt{min-height:39px}}@media(min-width:721px) and (max-height:760px){.collect{padding:7px 2px;gap:3px}.mark{width:54px;height:54px}.mark svg{width:22px;height:22px}.mark:before{font-size:8px;bottom:6px}}
+#meter{width:100%;height:10px;border:1px solid #fff6;border-radius:5px;background:linear-gradient(90deg,#d69358 0%,#ffcf7b 42.5%,#48ce8d 42.5%,#48ce8d 57.5%,#ffcf7b 57.5%,#d69358 100%);position:relative;margin:10px 0 4px}#meter i{position:absolute;top:-4px;width:5px;height:16px;transform:translateX(-50%);border:1px solid white;background:#122e42;border-radius:4px}#play{touch-action:manipulation}#goal{bottom:65%}#bookPage .endbar{justify-content:space-around} .sub i{display:inline-block}
+header{z-index:8}#weatherList{max-height:calc(100dvh - 78px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+#replayLights{margin-top:4px;background:#ffdf92;color:#273a46}#replayLights:hover{background:#ffd477}
+body.projecting>:is(header,#base,#touchbar,#guide,#match,#prompt,#reticle,#flynote,#toast,.cover,#goal,#ballTap){display:none!important}
+body.projecting #view{visibility:visible;pointer-events:none}
+#cinema{position:fixed;inset:0;z-index:9;display:flex;justify-content:center;align-items:flex-end;padding-bottom:var(--bot)}
+#filmPanel{border-radius:36px;display:flex;align-items:center;padding:6px 8px 6px 20px;gap:4px;font-size:15px}
+#filmShot{display:inline-flex;align-items:center;gap:8px;margin-right:10px;white-space:nowrap;font-weight:600}
+#filmShot svg{color:var(--gold)}
+#filmPanel button{border-radius:50%;width:38px;height:38px}#filmPanel button:hover{background:#ffffff24}
+#filmBar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--gold);transform-origin:left center}
+#blogLink{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-size:13px;height:39px;padding:0 14px}
+#blogLink svg{height:16px;width:16px}
+#blogLink:hover{background:#163d52}
+@media(pointer:coarse),(max-width:720px){
+ #blogLink{order:1;font-size:12px;min-width:98px;height:34px;padding:0 10px;gap:5px}
+ #actions>*{width:100%}
+ #controls,#identity{flex-shrink:0}
+ header,#base,#touchbar{right:max(var(--safe),env(safe-area-inset-right))}
+ #touchbar{bottom:max(var(--bot),env(safe-area-inset-bottom))}
+}
+@media(min-width:381px) and (max-width:412px){#brand{width:37px;height:37px}h1{font-size:18px}}
+@media(max-width:355px){h1{font-size:15px}.sub{letter-spacing:0}.sub svg{display:none}#identity{max-width:118px}}
+@media(pointer:coarse) and (min-height:620px){
+ #book,#start,#blogLink{height:40px;min-width:106px;font-size:13px}
+ #actions{gap:8px}
+}
+</style></head><body>
+<canvas id="view" tabindex="0" aria-label="校园三维场景，按住拖动可环顾"></canvas><div class="cover"></div><div id="veil"></div>
+<div id="boot"><b>拜泉县第一中学</b><p>正在准备校园漫游</p><i></i></div>
+<header><div id="identity"><canvas id="brand" width="256" height="256"></canvas><div><h1>拜泉县第一中学</h1><div class="sub">云逛校园<i></i><span id="location"></span></div></div></div>
+<div id="controls">
+<button class="glass pill" id="weather" title="切换天气与光照" aria-label="切换天气与光照"></button>
+<div class="tools glass">
+<button id="sound" title="环境声" aria-label="环境声"></button>
+<button id="photo" data-ico="camera" title="拍照留念 P" aria-label="拍照留念"></button>
+<button id="full" data-ico="full" title="全屏" aria-label="全屏"></button>
+<button id="help" data-ico="help" title="玩法与参考资料" aria-label="玩法与参考资料"></button></div>
+<div class="glass" id="weatherList" hidden></div>
+</div></header>
+<div id="base">
+<button class="glass" id="mini" title="查看校园地图 M"><canvas id="miniCanvas" width="560" height="280"></canvas><span class="cap"><i data-ico="map"></i>校园地图<kbd>M</kbd></span></button>
+<div id="tips" class="dark"><span><kbd>W A S D</kbd> 移动</span><span><i data-ico="mouse"></i>拖动环顾</span><span><kbd>Shift</kbd> 奔跑</span><span><kbd>F</kbd> 俯瞰</span></div>
+<div id="actions">
+<a id="blogLink" class="pill dark" href="/" target="_blank" rel="noopener" aria-label="逛逛 actear 的博客">逛逛博客<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+<button id="book" class="pill dark" title="打开集章册 B"><i data-ico="book"></i>集章册 <span id="tally"></span></button><button id="start" class="pill go"><i data-ico="route"></i>自动导览</button></div>
+</div>
+<div id="touchbar"><div id="stick"><i></i></div><button class="dark round" id="fly" title="切换俯瞰" aria-label="切换俯瞰" data-ico="fly"></button></div>
+<div id="flynote" class="dark" hidden>俯瞰模式 · 拖动环顾，滚轮缩放，再按 F 返回</div>
+<div id="prompt" hidden><button class="glass" id="stamp"></button><button class="dark" id="play" hidden><i data-ico="ball"></i>点球挑战<kbd>K</kbd></button></div>
+<div id="toast" role="status" class="dark" hidden></div>
+<div id="guide" class="dark" hidden><div id="guideText"></div><div class="row"><button class="round" id="prev" data-ico="prev" title="上一站"></button><button class="round" id="pause" title="暂停或继续"></button><button class="round" id="next" data-ico="next" title="下一站"></button><button class="round" id="end" data-ico="x" title="退出导览"></button></div><i id="band"></i></div>
+<div id="match" class="dark" hidden><div id="stats"></div><div class="row"><button id="shoot" class="pill go">射门</button><button class="round" id="quit" data-ico="x" title="退出挑战"></button></div></div>
+<div id="goal" hidden></div><div id="reticle" hidden></div>
+<div id="shade" hidden>
+<section class="sheet" id="mapPage" hidden><div class="sheetHead"><div><h2>校园地图</h2><div class="desc">点击编号或地点，即可前往对应的观景位置。</div></div><button class="round close" data-ico="x" aria-label="关闭"></button></div>
+<div id="mapWrap"><canvas width="1500" height="750" id="bigmap"></canvas></div><div id="points"></div>
+<div class="endbar"><small>场景示意图 · 边界参考 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap 贡献者</a></small><button id="aerial"><i data-ico="fly"></i>俯瞰全校</button></div></section>
+<section class="sheet" id="bookPage" hidden><div class="sheetHead"><div><h2>一中集章册</h2><div class="desc" id="bookDesc"></div></div><button class="round close" data-ico="x" aria-label="关闭"></button></div>
+<div id="stamps"></div><div class="endbar"><button id="allmap"><i data-ico="map"></i>查看地图</button><button id="ballgame"><i data-ico="ball"></i>点球挑战</button><button id="hoopgame"><i data-ico="hoop"></i>投篮挑战</button><button id="card" hidden><i data-ico="camera"></i>保存纪念卡</button></div></section>
+<section class="sheet" id="helpPage" hidden><div class="sheetHead"><div><h2>怎么玩</h2><div class="desc">从朝阳街走进拜泉一中，找齐九枚校园印章。</div></div><button class="round close" data-ico="x" aria-label="关闭"></button></div>
+<div class="help"><div class="pair"><span><b>W A S D</b>前后左右移动</span><span><b>拖动 / ← →</b>转动视角</span><span><b>Shift</b>按住奔跑</span><span><b>F / 滚轮</b>俯瞰 / 调整视野</span><span><b>M / B</b>地图 / 集章册</span><span><b>E / P</b>盖章 / 拍照</span><span><b>K / 空格</b>球场挑战 / 出手</span><span><b>Esc</b>关闭或退出当前模式</span></div>
+<p>手机上用左下摇杆移动，推到底奔跑。拖动画面环顾，轻点右下角切换俯瞰。遇到迷路或视角卡住，可打开地图回到任意一站。</p>
+<p>靠近打卡点后点击盖章。到篮球场投篮，或到操场踢点球。两种挑战也可以从集章册进入。集齐九枚印章可保存纪念卡。导览中可暂停、切换站点，退出后从当前机位继续走。拍照会自动隐藏操作栏。</p>
+<p>右上角的天气图标可切换晴天、雨天、夕阳与雪天。自由漫游时，选「光影巡游」可以重看四景。轻点画面或按空格暂停，点 × 或按 Esc 返回原位置。</p>
+<p>原作：<a href="https://github.com/Feiye-Ye/baiquan-campus/releases/tag/v1.2.0" target="_blank" rel="noopener">Feiye-Ye / 云游拜泉一中 v1.2.0</a> · MIT 许可</p>
+<details><summary>还原范围与参考资料</summary>
+<p>按你提供的实拍视频和标注 2025 年 11 月 16 日的相册截图，重建室外公共景观。东侧体育馆按篮球场旁灰楼作外观推定。建筑高度、细部尺寸、背立面、部分绿化及街景为目测估算。校徽、雕塑为手工近似造型。季节、光照和环境声为创作效果。楼内未开放。</p>
+<p>校园轮廓参考 <a href="https://www.openstreetmap.org/way/1232669806" target="_blank" rel="noopener">OpenStreetMap</a>（<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap 贡献者 · ODbL</a>）。楼群和场地关系参照 <a href="https://www.arcgis.com/home/webmap/viewer.html?center=126.0968,47.6093&amp;level=18&amp;basemap=satellite" target="_blank" rel="noopener">Esri World Imagery</a>，Vantor，影像日期 2025-09-06。翻修后的体育场和校门以实拍为准。</p>
+<p>其他参考包括<a href="https://www.gx211.cn/school/schoolcontent2485.shtml" target="_blank" rel="noopener">学校简介</a>、<a href="https://www.zdushi.com/news/show_2208565.html" target="_blank" rel="noopener">校友图文</a>和<a href="https://hlj.people.com.cn/n2/2021/0727/c220075-34839303.html" target="_blank" rel="noopener">教学楼建设报道</a>。场景为非官方漫游作品，不能替代实地导航。</p>
+</details><details><summary>运行与存档</summary><p>本页可离线运行，参考链接需联网。印章和最佳成绩仅保存在当前浏览器内，隐私模式或更换文件位置后可能无法保留。浏览器需支持 WebGL 2。渲染使用 Three.js，采用 MIT 许可。</p></details></div>
+<div class="endbar"><button id="backgate"><i data-ico="pin"></i>回到校门</button><button class="close">继续漫游</button></div></section>
+<section class="sheet" id="photoPage" hidden><div class="sheetHead"><div><h2 id="photoTitle">校园留影</h2><div class="desc">保存照片，或在手机上长按图片保存。</div></div><button class="round close" data-ico="x" aria-label="关闭"></button></div>
+<img id="photoImg" alt="校园纪念照片"><div class="endbar"><button class="close">返回校园</button><a id="save" download="拜泉一中.png"><i data-ico="download"></i>保存图片</a></div></section>
+</div>
+<div id="cinema" hidden><div id="filmPanel" class="dark"><span id="filmShot"></span><button id="filmPause" data-ico="pause" aria-label="暂停"></button><button id="filmEnd" data-ico="x" aria-label="结束光影巡游"></button></div><i id="filmBar"></i></div>
+<script>/*APP*/</script></body></html>

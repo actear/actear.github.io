@@ -7,7 +7,7 @@ Hexo 的独立 EJS 主题。用原生 CSS 和 JavaScript 实现，不依赖 Vue�
 - `layout/`：首页、文章页、归档、分类、标签与公共模板。
 - `source/css/site.css`：深浅配色、排版、响应式布局。
 - `source/js/site.js`：主题切换、归档搜索、图片预览、代码复制、阅读进度与目录。
-- `source/js/hero-motion.js`：首页周报标题、阅读按钮和随笔入口的入场。
+- `source/js/hero-motion.js`：首页周报标题、阅读按钮和校园入口的入场。
 - 站点 `source/js/nav-preview.js` 和 `source/css/nav-preview.css`：归档、分类和标签共用的导航面板。
 - `layout/_partial/nav-preview.ejs`：构建时从文章、分类和标签生成快捷入口。
 
@@ -29,7 +29,9 @@ npm run build
 npm run check
 ```
 
-首页头版取最新周报，旁栏选有封面的随笔；第 2 页起只列文章。归档按月排列，分类与正文搜索可组合，搜索词不发送到服务器。
+首页头版取最新周报，旁栏为「云游拜泉一中」；第 2 页起只列文章。归档按月排列，分类与正文搜索可组合，搜索词不发送到服务器。
+
+校园页基于 [Feiye-Ye / baiquan-campus v1.2.0](https://github.com/Feiye-Ye/baiquan-campus/releases/tag/v1.2.0)（MIT）。改动 `hexo-tools/baiquan/src/` 后，在仓库根目录执行 `npm ci --prefix hexo-tools/baiquan`（首次安装）、`npm run build --prefix hexo-tools/baiquan`、`npm run check --prefix hexo-tools/baiquan`，再按上面的流程构建博客。一起提交生成的 `source/baiquan/index.html`。封面 `source/images/baiquan-campus.webp` 取自光影巡游「夕阳下的操场」的起始镜头。
 
 照片随笔在 front matter 里指定 `cover`、`cover_alt`，可加原图宽高 `cover_width`、`cover_height` 和从正文选取的 `cover_quote`。文章页把照片移到标题旁，RSS 仍保留原来的位置。普通配图和截图不自动当封面。
 
